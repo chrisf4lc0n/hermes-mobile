@@ -2492,7 +2492,6 @@ class ChatViewModel(
                 // clear an attachment set locally or via the REST row.
                 val pushProject = info["project"] as? Map<*, *>
                 val pushId = pushProject?.get("id") as? String
-                android.util.Log.i("HermesProj", "info push hasKey=" + info.containsKey("project") + " pushId=" + pushId)
                 if (pushId != null) {
                     _uiState.update { it.copy(sessionProjectId = pushId) }
                 }
@@ -3031,7 +3030,6 @@ class ChatViewModel(
                         ?.get("project_id") as? String
                 // The WS projection drops project_id; adopt only when present so a list
                 // refresh never clears an attachment set locally or via the REST row.
-                android.util.Log.i("HermesProj", "session-list adopt cur=" + currentProjectId)
                 if (currentProjectId != null) {
                     _uiState.update { it.copy(sessionProjectId = currentProjectId) }
                 }
@@ -7563,7 +7561,6 @@ class ChatViewModel(
      * drops the project link. Works for folder-less projects because it never touches cwd.
      */
     fun setSessionProject(project: ProjectInfo?) {
-        android.util.Log.i("HermesProj", "setSessionProject -> " + project?.id)
         val state = _uiState.value
         val storageId = state.currentSessionId ?: return
         if (state.isMovingProject) return
@@ -7852,15 +7849,6 @@ class ChatViewModel(
      * sheet then resolves the name from the Projects list, showing None when absent.
      */
     fun adoptProjectForSession(sessionId: String) {
-        android.util.Log.i(
-            "HermesProj",
-            "adopt enter session=$sessionId base=" +
-                runCatching {
-                    com.m57.hermescontrol.data.remote.ServerEndpoint
-                        .parseForBuild(AuthManager.currentDataScope()?.baseUrl.orEmpty())
-                        .baseUrl
-                }.getOrNull(),
-        )
         viewModelScope.launch(ioDispatcher) {
             val result =
                 safeApiRead {
@@ -7874,14 +7862,11 @@ class ChatViewModel(
             val success = result as? NetworkResult.Success
             val row = success?.data?.sessions?.firstOrNull { it.id == sessionId }
             if (success == null) {
-                android.util.Log.w("HermesProj", "adopt rest-fail " + (result as? NetworkResult.Failure)?.error)
                 return@launch
             }
             if (row == null) {
-                android.util.Log.w("HermesProj", "adopt row-miss n=" + success.data.sessions.size)
                 return@launch
             }
-            android.util.Log.i("HermesProj", "adopt row pid=" + row.project_id)
             val projectId = row?.project_id
             val name =
                 if (projectId != null) {
