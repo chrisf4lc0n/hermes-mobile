@@ -32,6 +32,13 @@ class ProjectChatsFilterTest {
     }
 
     @Test
+    fun recordedProjectIdMatchesWithoutFolders() {
+        val folderless = ProjectInfo(id = "p3", name = "Gamma")
+        val sessions = listOf(SessionInfo(id = "s1", project_id = "p3"))
+        assertEquals(listOf("s1"), sessionsForProject(sessions, listOf(folderless), "p3").map { it.id })
+    }
+
+    @Test
     fun sessionsWithoutWorkspaceNeverMatch() {
         val sessions = listOf(SessionInfo(id = "s1"))
         assertEquals(emptyList<String>(), sessionsForProject(sessions, projects, "p1").map { it.id })

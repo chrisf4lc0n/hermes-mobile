@@ -99,7 +99,8 @@ fun sessionsForProject(
     sessions: List<SessionInfo>,
     projects: List<ProjectInfo>,
     projectId: String,
-): List<SessionInfo> = sessions.filter { resolveSessionProject(it, projects)?.id == projectId }
+): List<SessionInfo> =
+    sessions.filter { it.project_id == projectId || resolveSessionProject(it, projects)?.id == projectId }
 
 /** Path segments, ignoring mixed separators, repeated separators and trailing slashes. */
 private fun pathSegments(path: String): List<String> = path.trim().split('/', '\\').filter(String::isNotEmpty)
