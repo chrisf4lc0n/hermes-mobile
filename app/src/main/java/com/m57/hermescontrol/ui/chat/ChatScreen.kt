@@ -761,6 +761,8 @@ fun ChatScreen(
         if (savedSessionId != null) {
             viewModel.loadSessions()
             viewModel.adoptProjectForSession(savedSessionId)
+            // The sheet names the attachment from this list; empty means "No project".
+            viewModel.loadStartableProjects()
         }
     }
     val canCloseSession = !state.isMainTurnBusy && !state.isAgentTyping && !state.isSending

@@ -422,11 +422,6 @@ private fun ProjectCard(
                     text = pluralStringResource(R.plurals.projects_agent_count, sharedCount, sharedCount),
                 )
             }
-            if (chatCount != null) {
-                StatusBadge(
-                    text = pluralStringResource(R.plurals.projects_chat_count, chatCount, chatCount),
-                )
-            }
             if (project.isArchived) StatusBadge(text = stringResource(R.string.projects_badge_archived))
         },
         body = {
@@ -495,6 +490,25 @@ private fun ProjectCard(
                             )
                         }
                     }
+                }
+            }
+
+            if (chatCount != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = spacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.projects_chats_title),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = chatCount.toString(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 
