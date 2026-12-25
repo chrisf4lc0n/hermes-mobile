@@ -126,6 +126,20 @@ internal fun ChatSessionActions(
     if (owner == null || sessionId == null) return
     val loaded = target
     SessionActionMenu(expanded = expanded, onDismiss = onDismiss) {
+        loaded?.title?.takeIf { it.isNotBlank() }?.let { title ->
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier =
+                    Modifier
+                        .padding(horizontal = LocalSpacing.current.lg)
+                        .padding(top = LocalSpacing.current.sm),
+            )
+        }
         var projectAddOpen by remember(expanded) { mutableStateOf(false) }
         DropdownMenuItem(
             text = {
@@ -156,7 +170,12 @@ internal fun ChatSessionActions(
         }
         if (projectName != null) {
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.chat_session_project_remove)) },
+                text = {
+                    Text(
+                        stringResource(R.string.chat_session_project_remove),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
                 onClick = onDetach,
             )
         }
