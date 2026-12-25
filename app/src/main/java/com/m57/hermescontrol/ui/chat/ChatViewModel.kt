@@ -3021,7 +3021,11 @@ class ChatViewModel(
                 val currentProjectId =
                     sessionsList.firstOrNull { (it["id"] as? String) == _uiState.value.currentSessionId }
                         ?.get("project_id") as? String
-                _uiState.update { it.copy(sessionProjectId = currentProjectId) }
+                // The WS projection drops project_id; adopt only when present so a list
+                // refresh never clears an attachment set locally or via the REST row.
+                if (currentProjectId != null) {
+                    _uiState.update { it.copy(sessionProjectId = currentProjectId) }
+                }
                 _uiState.update { state ->
                     val newTitle = sessions.find { s -> s.id == state.currentSessionId }?.title
                     state.copy(
