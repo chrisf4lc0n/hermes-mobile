@@ -9112,7 +9112,8 @@ class ChatViewModel(
                 promptSuggestion = null,
                 replyTarget = null,
                 stagedProject = null,
-                sessionProjectId = null,
+                // sessionProjectId/Name stay: they are per-session but re-adopted on
+                // open and set on mutate; nulling here raced the open-time adoption.
                 isMovingProject = false,
             )
         }
