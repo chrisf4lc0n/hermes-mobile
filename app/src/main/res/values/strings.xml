@@ -1144,7 +1144,7 @@
     <string name="chat_project_picker_title">Start in project</string>
     <string name="chat_project_move_title">Move chat to project</string>
     <string name="chat_session_project_section">Project</string>
-    <string name="chat_session_project_none">No project</string>
+    <string name="chat_session_project_none">None</string>
     <string name="chat_session_project_add">Add</string>
     <string name="chat_session_project_remove">Remove</string>
     <string name="chat_menu_move_to_project">Move chat to project</string>

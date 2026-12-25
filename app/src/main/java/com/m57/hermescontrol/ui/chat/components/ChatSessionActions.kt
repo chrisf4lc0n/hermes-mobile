@@ -144,11 +144,27 @@ internal fun ChatSessionActions(
         var projectAddOpen by remember(expanded) { mutableStateOf(false) }
         DropdownMenuItem(
             text = {
-                Text(
-                    stringResource(R.string.chat_session_project_section) +
-                        " - " +
-                        (projectName ?: stringResource(R.string.chat_session_project_none)),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.chat_session_project_section) +
+                            " - " +
+                            (projectName ?: stringResource(R.string.chat_session_project_none)),
+                    )
+                    Spacer(Modifier.weight(1f))
+                    if (projectName == null) {
+                        Text(
+                            stringResource(R.string.chat_session_project_add),
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable { projectAddOpen = !projectAddOpen },
+                        )
+                    } else {
+                        Text(
+                            stringResource(R.string.chat_session_project_remove),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.clickable { onDetach() },
+                        )
+                    }
+                }
             },
             leadingIcon = {
                 Icon(
@@ -168,17 +184,6 @@ internal fun ChatSessionActions(
                     },
                 )
             }
-        }
-        if (projectName != null) {
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        stringResource(R.string.chat_session_project_remove),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                },
-                onClick = onDetach,
-            )
         }
         when {
             isBusy || !didLoad -> {
