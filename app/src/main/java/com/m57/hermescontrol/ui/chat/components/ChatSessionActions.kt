@@ -1,8 +1,10 @@
 package com.m57.hermescontrol.ui.chat.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenuItem
@@ -52,8 +54,9 @@ internal fun ChatSessionActions(
     onRenamed: (DataScope, String, String) -> Unit,
     onArchived: (DataScope, String) -> Unit,
     projectName: String? = null,
-    onOpenProjectPicker: () -> Unit = {},
-    onDetachProject: () -> Unit = {},
+    projects: List<com.m57.hermescontrol.data.model.ProjectInfo> = emptyList(),
+    onAttach: (com.m57.hermescontrol.data.model.ProjectInfo) -> Unit = {},
+    onDetach: () -> Unit = {},
 ) {
     val actions: SessionsViewModel = viewModel(key = "chatSessionActions", factory = sessionActionsFactory)
     val state by actions.uiState.collectAsStateWithLifecycle()
@@ -113,6 +116,8 @@ internal fun ChatSessionActions(
     if (owner == null || sessionId == null) return
     val loaded = target
     SessionActionMenu(expanded = expanded, onDismiss = onDismiss) {
+        var projectAddOpen by remember(expanded) { mutableStateOf(false) }
+        var projectRemoveOpen by remember(expanded) { mutableStateOf(false) }
         Column(
             modifier =
                 Modifier
@@ -132,13 +137,50 @@ internal fun ChatSessionActions(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onOpenProjectPicker) {
-                    Text(stringResource(R.string.chat_menu_move_to_project))
-                }
-                if (projectName != null) {
-                    TextButton(onClick = onDetachProject) {
-                        Text(stringResource(R.string.chat_menu_remove_from_project))
+                if (projectName == null) {
+                    TextButton(onClick = { projectAddOpen = !projectAddOpen }) {
+                        Text(stringResource(R.string.chat_session_project_add))
                     }
+                } else {
+                    TextButton(onClick = { projectRemoveOpen = !projectRemoveOpen }) {
+                        Text(stringResource(R.string.chat_session_project_remove))
+                    }
+                }
+            }
+            if (projectName == null && projectAddOpen) {
+                projects.forEach { project ->
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    projectAddOpen = false
+                                    onAttach(project)
+                                }
+                                .padding(vertical = LocalSpacing.current.xs),
+                    ) {
+                        Text(
+                            text = project.name,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+            if (projectName != null && projectRemoveOpen) {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                projectRemoveOpen = false
+                                onDetach()
+                            }
+                            .padding(vertical = LocalSpacing.current.xs),
+                ) {
+                    Text(
+                        text = projectName,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
             }
         }

@@ -755,20 +755,6 @@ fun ChatScreen(
             dataScope != null && state.isConnected && !state.isDraftSession && state.hasConversation
         }
     var showTitleActions by remember(dataScope, savedSessionId) { mutableStateOf(false) }
-    var showProjectPicker by remember { mutableStateOf(false) }
-    if (showProjectPicker) {
-        ProjectPickerSheet(
-            title = stringResource(R.string.chat_project_move_title),
-            projects = state.allProjects,
-            selected = state.allProjects.firstOrNull { it.id == state.sessionProjectId },
-            allowDefault = false,
-            onSelect = {
-                showProjectPicker = false
-                it?.let(viewModel::setSessionProject)
-            },
-            onDismiss = { showProjectPicker = false },
-        )
-    }
     val canCloseSession = !state.isMainTurnBusy && !state.isAgentTyping && !state.isSending
 
     HermesScaffold(
@@ -797,14 +783,9 @@ fun ChatScreen(
                         onRenamed = viewModel::onChatTitleRenamed,
                         onArchived = viewModel::onChatArchived,
                         projectName = state.allProjects.firstOrNull { it.id == state.sessionProjectId }?.name,
-                        onOpenProjectPicker = {
-                            showTitleActions = false
-                            showProjectPicker = true
-                        },
-                        onDetachProject = {
-                            showTitleActions = false
-                            viewModel.setSessionProject(null)
-                        },
+                        projects = state.allProjects,
+                        onAttach = { viewModel.setSessionProject(it) },
+                        onDetach = { viewModel.setSessionProject(null) },
                     )
                 }
                 // Connection status dot — red when offline, hidden when connected
