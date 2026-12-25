@@ -385,12 +385,11 @@ class ProjectsViewModel(
             viewModelScope.launch {
                 val result =
                     safeApiRead {
-                        // The gateway caps limit at 200; a bigger value returns 422.
+                        // limit capped at 200; no archived param (handler rejects it).
                         ApiClient.hermesApi.getSessions(
                             limit = 200,
                             offset = 0,
                             order = "recent",
-                            archived = "include",
                         )
                     }
                 val page = (result as? NetworkResult.Success)?.data ?: return@launch

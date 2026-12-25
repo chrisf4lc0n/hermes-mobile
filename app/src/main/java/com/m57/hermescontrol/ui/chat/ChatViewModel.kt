@@ -7856,12 +7856,12 @@ class ChatViewModel(
         viewModelScope.launch(ioDispatcher) {
             val result =
                 safeApiRead {
-                    // The gateway caps limit at 200; 500 returns 422.
+                    // limit capped at 200 by the gateway; no archived param — the
+                    // handler rejects it and History never sends one.
                     ApiClient.hermesApi.getSessions(
                         limit = 200,
                         offset = 0,
                         order = "recent",
-                        archived = "include",
                     )
                 }
             val success = result as? NetworkResult.Success
