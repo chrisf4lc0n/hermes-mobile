@@ -60,7 +60,13 @@ internal fun ChatSessionActions(
     projects: List<com.m57.hermescontrol.data.model.ProjectInfo> = emptyList(),
     onAttach: (com.m57.hermescontrol.data.model.ProjectInfo) -> Unit = {},
     onDetach: () -> Unit = {},
+    onRefreshProject: () -> Unit = {},
 ) {
+    // Re-run the attachment adoption every time the sheet opens so open-time
+    // ordering can never leave the row stale.
+    LaunchedEffect(expanded) {
+        if (expanded) onRefreshProject()
+    }
     val actions: SessionsViewModel = viewModel(key = "chatSessionActions", factory = sessionActionsFactory)
     val state by actions.uiState.collectAsStateWithLifecycle()
     var target by remember(owner, sessionId, expanded) { mutableStateOf<SessionInfo?>(null) }

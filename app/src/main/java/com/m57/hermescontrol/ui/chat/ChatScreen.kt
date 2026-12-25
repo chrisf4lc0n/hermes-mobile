@@ -798,6 +798,9 @@ fun ChatScreen(
                         projects = state.allProjects,
                         onAttach = { viewModel.setSessionProject(it) },
                         onDetach = { viewModel.setSessionProject(null) },
+                        onRefreshProject = {
+                            savedSessionId?.let(viewModel::adoptProjectForSession)
+                        },
                     )
                 }
                 // Connection status dot — red when offline, hidden when connected
