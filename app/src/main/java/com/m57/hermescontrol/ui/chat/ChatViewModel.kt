@@ -7863,7 +7863,7 @@ class ChatViewModel(
             val success = result as? NetworkResult.Success
             val row = success?.data?.sessions?.firstOrNull { it.id == sessionId }
             if (success == null) {
-                _uiState.update { it.copy(adoptDebug = "rest-fail") }
+                _uiState.update { it.copy(adoptDebug = "rest-fail " + (result as? NetworkResult.Failure)?.error) }
                 return@launch
             }
             if (row == null) {
