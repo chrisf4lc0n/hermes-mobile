@@ -124,7 +124,7 @@ internal fun ChatSessionActions(
             text = {
                 Text(
                     stringResource(R.string.chat_session_project_section) +
-                        " — " +
+                        " - " +
                         (projectName ?: stringResource(R.string.chat_session_project_none)),
                 )
             },
