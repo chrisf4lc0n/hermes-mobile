@@ -755,6 +755,20 @@ fun ChatScreen(
             dataScope != null && state.isConnected && !state.isDraftSession && state.hasConversation
         }
     var showTitleActions by remember(dataScope, savedSessionId) { mutableStateOf(false) }
+    var showProjectPicker by remember { mutableStateOf(false) }
+    if (showProjectPicker) {
+        ProjectPickerSheet(
+            title = stringResource(R.string.chat_project_move_title),
+            projects = state.allProjects,
+            selected = state.allProjects.firstOrNull { it.id == state.sessionProjectId },
+            allowDefault = false,
+            onSelect = {
+                showProjectPicker = false
+                it?.let(viewModel::setSessionProject)
+            },
+            onDismiss = { showProjectPicker = false },
+        )
+    }
     val canCloseSession = !state.isMainTurnBusy && !state.isAgentTyping && !state.isSending
 
     HermesScaffold(
@@ -851,20 +865,6 @@ fun ChatScreen(
 
             // Session actions overflow menu (issue #1091, #1886)
             var showSessionMenu by remember { mutableStateOf(false) }
-            var showProjectPicker by remember { mutableStateOf(false) }
-            if (showProjectPicker) {
-                ProjectPickerSheet(
-                    title = stringResource(R.string.chat_project_move_title),
-                    projects = state.allProjects,
-                    selected = state.allProjects.firstOrNull { it.id == state.sessionProjectId },
-                    allowDefault = false,
-                    onSelect = {
-                        showProjectPicker = false
-                        it?.let(viewModel::setSessionProject)
-                    },
-                    onDismiss = { showProjectPicker = false },
-                )
-            }
             Box {
                 HermesIconButton(
                     imageVector = Icons.Filled.MoreVert,
