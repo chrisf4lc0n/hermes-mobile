@@ -65,6 +65,7 @@ internal fun ChatSessionActions(
     // Re-run the attachment adoption every time the sheet opens so open-time
     // ordering can never leave the row stale.
     LaunchedEffect(expanded) {
+        android.util.Log.i("HermesProj", "sheet expanded=" + expanded)
         if (expanded) onRefreshProject()
     }
     val actions: SessionsViewModel = viewModel(key = "chatSessionActions", factory = sessionActionsFactory)

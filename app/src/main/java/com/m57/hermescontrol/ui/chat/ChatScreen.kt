@@ -756,6 +756,7 @@ fun ChatScreen(
         }
     var showTitleActions by remember(dataScope, savedSessionId) { mutableStateOf(false) }
     LaunchedEffect(savedSessionId) {
+        android.util.Log.i("HermesProj", "chat open saved=" + savedSessionId)
         // The Manage chat sheet's project row reads sessionProjectId, which is only
         // fed by session.list; fetch it when a saved chat opens so the row is correct.
         if (savedSessionId != null) {
