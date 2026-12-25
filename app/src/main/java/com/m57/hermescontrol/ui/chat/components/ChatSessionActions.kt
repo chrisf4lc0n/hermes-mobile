@@ -203,6 +203,7 @@ internal fun ChatSessionActions(
             else -> {
                 SessionActionItems(
                     title = loaded.title.orEmpty(),
+                    showTitle = false,
                     onDismiss = onDismiss,
                     isDeleting = false,
                     onRename = {
