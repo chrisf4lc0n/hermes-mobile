@@ -7852,7 +7852,15 @@ class ChatViewModel(
      * sheet then resolves the name from the Projects list, showing None when absent.
      */
     fun adoptProjectForSession(sessionId: String) {
-        android.util.Log.i("HermesProj", "adopt enter session=$sessionId")
+        android.util.Log.i(
+            "HermesProj",
+            "adopt enter session=$sessionId base=" +
+                runCatching {
+                    com.m57.hermescontrol.data.remote.ServerEndpoint
+                        .parseForBuild(AuthManager.currentDataScope()?.baseUrl.orEmpty())
+                        .baseUrl
+                }.getOrNull(),
+        )
         viewModelScope.launch(ioDispatcher) {
             val result =
                 safeApiRead {
