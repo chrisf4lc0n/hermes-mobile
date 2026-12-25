@@ -3021,9 +3021,7 @@ class ChatViewModel(
                 val currentProjectId =
                     sessionsList.firstOrNull { (it["id"] as? String) == _uiState.value.currentSessionId }
                         ?.get("project_id") as? String
-                if (currentProjectId != null && _uiState.value.sessionProjectId == null) {
-                    _uiState.update { it.copy(sessionProjectId = currentProjectId) }
-                }
+                _uiState.update { it.copy(sessionProjectId = currentProjectId) }
                 _uiState.update { state ->
                     val newTitle = sessions.find { s -> s.id == state.currentSessionId }?.title
                     state.copy(
