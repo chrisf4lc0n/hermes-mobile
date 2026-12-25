@@ -254,6 +254,10 @@
         <item quantity="one">%d agent</item>
         <item quantity="other">%d agents</item>
     </plurals>
+    <plurals name="projects_chat_count">
+        <item quantity="one">%d chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
     <plurals name="projects_session_count">
         <item quantity="one">%d session</item>
         <item quantity="other">%d sessions</item>

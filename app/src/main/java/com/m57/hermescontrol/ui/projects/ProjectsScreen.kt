@@ -259,6 +259,7 @@ private fun ProjectsList(
                 project = project,
                 busy = state.busyId == project.id,
                 expanded = state.expandedProjectIds.contains(project.id),
+                chatCount = state.chatCounts[project.id],
                 chats = state.projectChats[project.id],
                 onToggleChats = { viewModel.toggleProjectChats(project) },
                 onChatClick = { NavigationController.openChatSession(it.id) },
@@ -392,6 +393,7 @@ private fun ProjectCard(
     busy: Boolean,
     onEdit: () -> Unit,
     expanded: Boolean,
+    chatCount: Int?,
     chats: ProjectChatsState?,
     onToggleChats: () -> Unit,
     onChatClick: (SessionInfo) -> Unit,
@@ -418,6 +420,11 @@ private fun ProjectCard(
             if (sharedCount > 1) {
                 StatusBadge(
                     text = pluralStringResource(R.plurals.projects_agent_count, sharedCount, sharedCount),
+                )
+            }
+            if (chatCount != null) {
+                StatusBadge(
+                    text = pluralStringResource(R.plurals.projects_chat_count, chatCount, chatCount),
                 )
             }
             if (project.isArchived) StatusBadge(text = stringResource(R.string.projects_badge_archived))
