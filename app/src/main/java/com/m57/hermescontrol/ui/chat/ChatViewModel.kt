@@ -7828,6 +7828,27 @@ class ChatViewModel(
         }
     }
 
+    /**
+     * The WS session.list projection drops project_id, so the open chat's attachment is
+     * read from the REST row (which carries it) and stored in sessionProjectId. The Manage
+     * sheet then resolves the name from the Projects list, showing None when absent.
+     */
+    fun adoptProjectForSession(sessionId: String) {
+        viewModelScope.launch(ioDispatcher) {
+            val result =
+                safeApiRead {
+                    ApiClient.hermesApi.getSessions(
+                        limit = 500,
+                        offset = 0,
+                        order = "recent",
+                        archived = "include",
+                    )
+                }
+            val row = (result as? NetworkResult.Success)?.data?.sessions?.firstOrNull { it.id == sessionId }
+            _uiState.update { it.copy(sessionProjectId = row?.project_id) }
+        }
+    }
+
     private fun currentCatalogOwner(): CatalogOwner {
         val scope = runCatching { AuthManager.currentDataScope() }.getOrNull()
         return CatalogOwner(

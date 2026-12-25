@@ -758,7 +758,10 @@ fun ChatScreen(
     LaunchedEffect(savedSessionId) {
         // The Manage chat sheet's project row reads sessionProjectId, which is only
         // fed by session.list; fetch it when a saved chat opens so the row is correct.
-        if (savedSessionId != null) viewModel.loadSessions()
+        if (savedSessionId != null) {
+            viewModel.loadSessions()
+            viewModel.adoptProjectForSession(savedSessionId)
+        }
     }
     val canCloseSession = !state.isMainTurnBusy && !state.isAgentTyping && !state.isSending
 
