@@ -385,9 +385,9 @@ class ProjectsViewModel(
             viewModelScope.launch {
                 val result =
                     safeApiRead {
-                        // limit capped at 200; no archived param (handler rejects it).
+                        // The proxy path 422s above limit=50; History uses 50 too.
                         ApiClient.hermesApi.getSessions(
-                            limit = 200,
+                            limit = 50,
                             offset = 0,
                             order = "recent",
                         )

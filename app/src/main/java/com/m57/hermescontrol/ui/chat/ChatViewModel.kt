@@ -7864,10 +7864,9 @@ class ChatViewModel(
         viewModelScope.launch(ioDispatcher) {
             val result =
                 safeApiRead {
-                    // limit capped at 200 by the gateway; no archived param — the
-                    // handler rejects it and History never sends one.
+                    // The proxy path 422s above limit=50; History uses 50 too.
                     ApiClient.hermesApi.getSessions(
-                        limit = 200,
+                        limit = 50,
                         offset = 0,
                         order = "recent",
                     )
