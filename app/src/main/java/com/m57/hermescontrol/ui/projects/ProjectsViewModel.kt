@@ -102,7 +102,7 @@ class ProjectsViewModel(
         // expanded projects' chat lists so they refetch instead of showing stale rows.
         viewModelScope.launch {
             events.collect { ev ->
-                if (ev.type == "session.updated" || ev.type == "session.info") {
+                if (ev is WsEvent.SessionUpdated || ev is WsEvent.SessionInfo) {
                     val expanded = _uiState.value.expandedProjectIds
                     if (expanded.isEmpty()) return@collect
                     _uiState.update {
@@ -147,6 +147,13 @@ class ProjectsViewModel(
                     is WsEvent.ChangeEvent -> {
                         if (event.type == ChangeEvents.PROJECTS) {
                             coalescedSilentRefresh(scopes.value)
+                        }
+                        if (event.type == ChangeEvents.SESSIONS) {
+                            // A session row moved (attach/detach from the chat screen):
+                            // refetch any expanded project's chat list immediately.
+                            _uiState.value.projects
+                                .filter { it.id in _uiState.value.expandedProjectIds }
+                                .forEach { loadProjectChats(it, 0) }
                         }
                     }
 
