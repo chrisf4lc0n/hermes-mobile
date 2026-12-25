@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -144,13 +145,17 @@ internal fun ChatSessionActions(
         var projectAddOpen by remember(expanded) { mutableStateOf(false) }
         DropdownMenuItem(
             text = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
                         stringResource(R.string.chat_session_project_section) +
                             " - " +
                             (projectName ?: stringResource(R.string.chat_session_project_none)),
                     )
                     Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.width(16.dp))
                     if (projectName == null) {
                         Text(
                             stringResource(R.string.chat_session_project_add),

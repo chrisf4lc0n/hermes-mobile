@@ -392,15 +392,27 @@ class ProjectsViewModel(
                             order = "recent",
                         )
                     }
-                val page = (result as? NetworkResult.Success)?.data ?: return@launch
                 val projects = _uiState.value.projects
                 val counts = HashMap<String, Int>()
                 projects.forEach { counts[it.id] = 0 }
-                // Count only recorded attachments: the folder fallback double-counts
-                // chats whose cwd sits under a project folder without being attached.
-                page.sessions.forEach { session ->
-                    val id = session.project_id
-                    if (id != null) counts[id] = (counts[id] ?: 0) + 1
+                // Walk every page: attached chats older than the first 50 must still
+                // count, or the badge disagrees with the expanded list.
+                var offset = 0
+                while (true) {
+                    val page =
+                        (safeApiRead {
+                            ApiClient.hermesApi.getSessions(
+                                limit = 50,
+                                offset = offset,
+                                order = "recent",
+                            )
+                        } as? NetworkResult.Success)?.data ?: break
+                    page.sessions.forEach { session ->
+                        val id = session.project_id
+                        if (id != null) counts[id] = (counts[id] ?: 0) + 1
+                    }
+                    if (page.sessions.size < 50) break
+                    offset += 50
                 }
                 _uiState.update { it.copy(chatCounts = counts) }
             }
