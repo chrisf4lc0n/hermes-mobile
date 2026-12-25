@@ -7867,7 +7867,7 @@ class ChatViewModel(
             val success = result as? NetworkResult.Success
             val row = success?.data?.sessions?.firstOrNull { it.id == sessionId }
             if (success == null) {
-                android.util.Log.w("HermesProj", "adopt rest-fail")
+                android.util.Log.w("HermesProj", "adopt rest-fail " + (result as? NetworkResult.Failure)?.error)
                 return@launch
             }
             if (row == null) {
