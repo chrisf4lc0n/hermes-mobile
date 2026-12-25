@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Dns
-import androidx.compose.material.icons.filled.Workspaces
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
@@ -58,7 +57,6 @@ internal fun ChatOverflowMenuContent(
     onOpenConnectionSwitcher: () -> Unit,
     onOpenMcpToggle: () -> Unit,
     onOpenTimeline: () -> Unit,
-    onOpenProjectMenu: () -> Unit,
     onToggleSearch: () -> Unit,
     onOpenIntegrations: () -> Unit,
     onExportChat: () -> Unit,
@@ -108,18 +106,6 @@ internal fun ChatOverflowMenuContent(
         )
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
     }
-
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.chat_menu_move_delete_project)) },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Filled.Workspaces,
-                contentDescription = null,
-            )
-        },
-        onClick = onOpenProjectMenu,
-        modifier = Modifier.testTag("chat_menu_project"),
-    )
 
     DropdownMenuItem(
         text = { Text(stringResource(R.string.chat_action_timeline)) },
@@ -249,7 +235,6 @@ private fun ChatOverflowMenuPreview() {
                         keepConnectedInBackground = false,
                         onOpenConnectionSwitcher = {},
                         onOpenMcpToggle = {},
-                        onOpenProjectMenu = {},
                         onOpenTimeline = {},
                         onToggleSearch = {},
                         onOpenIntegrations = {},

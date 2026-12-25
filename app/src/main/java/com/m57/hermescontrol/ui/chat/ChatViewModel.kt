@@ -2482,8 +2482,12 @@ class ChatViewModel(
                 if (!isAwaitingUserInput(info)) reconcileServerRunState(running)
             }
             if (info.containsKey("cwd")) {
-                val projectId = (info["project"] as? Map<*, *>)?.get("id") as? String
-                _uiState.update { it.copy(sessionProjectId = projectId) }
+                // Only trust the push when it carries the project field; a cwd-only
+                // push must not clear an attachment set locally via the menu.
+                if (info.containsKey("project")) {
+                    val projectId = (info["project"] as? Map<*, *>)?.get("id") as? String
+                    _uiState.update { it.copy(sessionProjectId = projectId) }
+                }
             }
             val model = info["model"] as? String
             val provider = info["provider"] as? String
