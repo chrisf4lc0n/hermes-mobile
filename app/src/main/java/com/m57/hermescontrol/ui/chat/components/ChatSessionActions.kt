@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Workspaces
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -117,72 +119,38 @@ internal fun ChatSessionActions(
     val loaded = target
     SessionActionMenu(expanded = expanded, onDismiss = onDismiss) {
         var projectAddOpen by remember(expanded) { mutableStateOf(false) }
-        var projectRemoveOpen by remember(expanded) { mutableStateOf(false) }
-        Column(
-            modifier =
-                Modifier
-                    .padding(horizontal = LocalSpacing.current.lg)
-                    .padding(top = LocalSpacing.current.sm),
-        ) {
-            Text(
-                text = stringResource(R.string.chat_session_project_section),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(LocalSpacing.current.xs))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        DropdownMenuItem(
+            text = {
                 Text(
-                    text = projectName ?: stringResource(R.string.chat_session_project_none),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
+                    stringResource(R.string.chat_session_project_section) +
+                        " — " +
+                        (projectName ?: stringResource(R.string.chat_session_project_none)),
                 )
-                if (projectName == null) {
-                    TextButton(onClick = { projectAddOpen = !projectAddOpen }) {
-                        Text(stringResource(R.string.chat_session_project_add))
-                    }
-                } else {
-                    TextButton(onClick = { projectRemoveOpen = !projectRemoveOpen }) {
-                        Text(stringResource(R.string.chat_session_project_remove))
-                    }
-                }
+            },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Filled.Workspaces,
+                    contentDescription = null,
+                )
+            },
+            onClick = { if (projectName == null) projectAddOpen = !projectAddOpen },
+        )
+        if (projectName == null && projectAddOpen) {
+            projects.forEach { project ->
+                DropdownMenuItem(
+                    text = { Text(project.name) },
+                    onClick = {
+                        projectAddOpen = false
+                        onAttach(project)
+                    },
+                )
             }
-            if (projectName == null && projectAddOpen) {
-                projects.forEach { project ->
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    projectAddOpen = false
-                                    onAttach(project)
-                                }
-                                .padding(vertical = LocalSpacing.current.xs),
-                    ) {
-                        Text(
-                            text = project.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                }
-            }
-            if (projectName != null && projectRemoveOpen) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                projectRemoveOpen = false
-                                onDetach()
-                            }
-                            .padding(vertical = LocalSpacing.current.xs),
-                ) {
-                    Text(
-                        text = projectName,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+        }
+        if (projectName != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.chat_session_project_remove)) },
+                onClick = onDetach,
+            )
         }
         when {
             isBusy || !didLoad -> {
