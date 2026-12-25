@@ -59,6 +59,7 @@ internal fun ChatSessionActions(
     projectName: String? = null,
     debugId: String? = null,
     debugName: String? = null,
+    debugErr: String? = null,
     projects: List<com.m57.hermescontrol.data.model.ProjectInfo> = emptyList(),
     onAttach: (com.m57.hermescontrol.data.model.ProjectInfo) -> Unit = {},
     onDetach: () -> Unit = {},
@@ -135,7 +136,8 @@ internal fun ChatSessionActions(
                         " - " +
                         (projectName
                             ?: stringResource(R.string.chat_session_project_none) +
-                                " [dbg id=" + (debugId ?: "null") + " name=" + (debugName ?: "null") + " ]"),
+                                " [dbg id=" + (debugId ?: "null") + " name=" + (debugName ?: "null") +
+                                    " err=" + (debugErr ?: "none") + " ]"),
                 )
             },
             leadingIcon = {
