@@ -435,7 +435,6 @@ data class ChatUiState(
     // Resolved name stored with sessionProjectId so the sheet never depends on a
     // list load to show the attachment (the old footer badge resolved live).
     val sessionProjectName: String? = null,
-    val adoptDebug: String? = null,
     // Every non-archived project, for the move/detach menu (startable filters out folder-less ones).
     val allProjects: List<ProjectInfo> = emptyList(),
     /** Id of the named project owning the live session's cwd (`session.info.project`); null = default workspace. */
@@ -7853,8 +7852,9 @@ class ChatViewModel(
         viewModelScope.launch(ioDispatcher) {
             val result =
                 safeApiRead {
+                    // The gateway caps limit at 200; 500 returns 422.
                     ApiClient.hermesApi.getSessions(
-                        limit = 500,
+                        limit = 200,
                         offset = 0,
                         order = "recent",
                         archived = "include",
@@ -7862,14 +7862,7 @@ class ChatViewModel(
                 }
             val success = result as? NetworkResult.Success
             val row = success?.data?.sessions?.firstOrNull { it.id == sessionId }
-            if (success == null) {
-                _uiState.update { it.copy(adoptDebug = "rest-fail " + (result as? NetworkResult.Failure)?.error) }
-                return@launch
-            }
-            if (row == null) {
-                _uiState.update { it.copy(adoptDebug = "row-miss n=" + success.data.sessions.size) }
-                return@launch
-            }
+            if (success == null || row == null) return@launch
             val projectId = row?.project_id
             val name =
                 if (projectId != null) {

@@ -57,9 +57,6 @@ internal fun ChatSessionActions(
     onRenamed: (DataScope, String, String) -> Unit,
     onArchived: (DataScope, String) -> Unit,
     projectName: String? = null,
-    debugId: String? = null,
-    debugName: String? = null,
-    debugErr: String? = null,
     projects: List<com.m57.hermescontrol.data.model.ProjectInfo> = emptyList(),
     onAttach: (com.m57.hermescontrol.data.model.ProjectInfo) -> Unit = {},
     onDetach: () -> Unit = {},
@@ -134,10 +131,7 @@ internal fun ChatSessionActions(
                 Text(
                     stringResource(R.string.chat_session_project_section) +
                         " - " +
-                        (projectName
-                            ?: stringResource(R.string.chat_session_project_none) +
-                                " [dbg id=" + (debugId ?: "null") + " name=" + (debugName ?: "null") +
-                                    " err=" + (debugErr ?: "none") + " ]"),
+                        (projectName ?: stringResource(R.string.chat_session_project_none)),
                 )
             },
             leadingIcon = {

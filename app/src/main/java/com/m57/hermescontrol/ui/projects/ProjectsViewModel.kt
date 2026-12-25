@@ -385,8 +385,9 @@ class ProjectsViewModel(
             viewModelScope.launch {
                 val result =
                     safeApiRead {
+                        // The gateway caps limit at 200; a bigger value returns 422.
                         ApiClient.hermesApi.getSessions(
-                            limit = PROJECT_CHATS_CAP,
+                            limit = 200,
                             offset = 0,
                             order = "recent",
                             archived = "include",

@@ -798,9 +798,6 @@ fun ChatScreen(
                         projects = state.allProjects,
                         onAttach = { viewModel.setSessionProject(it) },
                         onDetach = { viewModel.setSessionProject(null) },
-                        debugId = state.sessionProjectId,
-                        debugName = state.sessionProjectName,
-                        debugErr = state.adoptDebug,
                         onRefreshProject = {
                             savedSessionId?.let(viewModel::adoptProjectForSession)
                         },
