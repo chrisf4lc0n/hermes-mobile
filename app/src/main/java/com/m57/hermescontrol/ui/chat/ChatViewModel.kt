@@ -432,6 +432,9 @@ data class ChatUiState(
     val stagedProject: ProjectInfo? = null,
     /** Projects a new chat can start in, from `projects.list`; empty hides the picker. */
     val startableProjects: List<ProjectInfo> = emptyList(),
+    // Resolved name stored with sessionProjectId so the sheet never depends on a
+    // list load to show the attachment (the old footer badge resolved live).
+    val sessionProjectName: String? = null,
     // Every non-archived project, for the move/detach menu (startable filters out folder-less ones).
     val allProjects: List<ProjectInfo> = emptyList(),
     /** Id of the named project owning the live session's cwd (`session.info.project`); null = default workspace. */
@@ -7586,7 +7589,9 @@ class ChatViewModel(
                     ),
                 )
                 if (scopeGeneration == currentGen && _uiState.value.currentSessionId == storageId) {
-                    _uiState.update { it.copy(sessionProjectId = project?.id, isMovingProject = false) }
+                    _uiState.update {
+                        it.copy(sessionProjectId = project?.id, sessionProjectName = project?.name, isMovingProject = false)
+                    }
                 }
                 coalescedSilentLoadSessions()
             } catch (e: CancellationException) {
@@ -7854,7 +7859,15 @@ class ChatViewModel(
                     )
                 }
             val row = (result as? NetworkResult.Success)?.data?.sessions?.firstOrNull { it.id == sessionId }
-            _uiState.update { it.copy(sessionProjectId = row?.project_id) }
+            val projectId = row?.project_id
+            val name =
+                if (projectId != null) {
+                    (projectsRepository.list() as? ProjectsResult.Ok)?.value
+                        ?.firstOrNull { it.id == projectId }?.name
+                } else {
+                    null
+                }
+            _uiState.update { it.copy(sessionProjectId = projectId, sessionProjectName = name) }
         }
     }
 

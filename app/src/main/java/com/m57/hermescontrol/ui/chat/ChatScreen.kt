@@ -792,7 +792,9 @@ fun ChatScreen(
                         snackbar = snackbarHostState,
                         onRenamed = viewModel::onChatTitleRenamed,
                         onArchived = viewModel::onChatArchived,
-                        projectName = state.allProjects.firstOrNull { it.id == state.sessionProjectId }?.name,
+                        projectName =
+                            state.sessionProjectName
+                                ?: state.allProjects.firstOrNull { it.id == state.sessionProjectId }?.name,
                         projects = state.allProjects,
                         onAttach = { viewModel.setSessionProject(it) },
                         onDetach = { viewModel.setSessionProject(null) },
