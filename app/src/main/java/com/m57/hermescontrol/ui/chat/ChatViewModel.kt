@@ -2488,11 +2488,12 @@ class ChatViewModel(
                 if (!isAwaitingUserInput(info)) reconcileServerRunState(running)
             }
             if (info.containsKey("cwd")) {
-                // Only trust the push when it carries the project field; a cwd-only
-                // push must not clear an attachment set locally via the menu.
-                if (info.containsKey("project")) {
-                    val projectId = (info["project"] as? Map<*, *>)?.get("id") as? String
-                    _uiState.update { it.copy(sessionProjectId = projectId) }
+                // Adopt only a real id from the push; a null/absent project must not
+                // clear an attachment set locally or via the REST row.
+                val pushProject = info["project"] as? Map<*, *>
+                val pushId = pushProject?.get("id") as? String
+                if (pushId != null) {
+                    _uiState.update { it.copy(sessionProjectId = pushId) }
                 }
             }
             val model = info["model"] as? String
@@ -7859,6 +7860,7 @@ class ChatViewModel(
                     )
                 }
             val row = (result as? NetworkResult.Success)?.data?.sessions?.firstOrNull { it.id == sessionId }
+                ?: return@launch // not in the fetched window: leave the attachment alone
             val projectId = row?.project_id
             val name =
                 if (projectId != null) {
