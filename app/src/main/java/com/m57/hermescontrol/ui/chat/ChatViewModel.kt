@@ -7534,7 +7534,7 @@ class ChatViewModel(
         viewModelScope.launch(ioDispatcher) {
             // ProjectsRepository's caller works where the silent one can return null,
             // and an empty list here means the sheet shows None and an empty Add list.
-            val all = (projectsRepository?.list() as? ProjectsResult.Ok)?.value ?: return@launch
+            val all = projectsSource.fetchProjects()?.startable() ?: return@launch
             if (scopeGeneration == currentGen && AuthManager.currentDataScope() == currentScope) {
                 _uiState.update { it.copy(startableProjects = all.startable(), allProjects = all) }
             }
@@ -7549,7 +7549,7 @@ class ChatViewModel(
             viewModelScope.launch(ioDispatcher) {
                 // #1562: events landing while this job is active fold into this single refresh.
                 delay(CHANGE_COALESCE_MS)
-                val all = (projectsRepository?.list() as? ProjectsResult.Ok)?.value ?: return@launch
+                val all = projectsSource.fetchProjects()?.startable() ?: return@launch
                 if (scopeGeneration == currentGen && AuthManager.currentDataScope() == currentScope) {
                     _uiState.update { it.copy(startableProjects = all.startable(), allProjects = all) }
                 }
