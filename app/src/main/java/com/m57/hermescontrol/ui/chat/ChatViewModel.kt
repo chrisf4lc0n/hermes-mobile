@@ -2509,6 +2509,9 @@ class ChatViewModel(
                 val pushId = pushProject?.get("id") as? String
                 if (pushId != null) {
                     _uiState.update { it.copy(sessionProjectId = pushId) }
+                } else {
+                    // A push carrying cwd but no project is authoritative: no attachment.
+                    _uiState.update { it.copy(sessionProjectId = null) }
                 }
             }
             val model = info["model"] as? String
